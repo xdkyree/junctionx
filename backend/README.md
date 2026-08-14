@@ -29,26 +29,23 @@ source venv/bin/activate  # On Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-3. Set up environment variables:
+3. Set up environment variables for a manually run backend:
 ```bash
 cp .env.example .env
-# Edit .env with your database credentials
+# Edit .env to match the database you are running
 ```
 
 ### Database Setup
 
 #### Using Docker Compose (Recommended)
 
-Start the MySQL container:
+From the repository root, create the local Compose configuration and start MySQL:
 ```bash
-docker-compose up -d
+cp .env.example .env
+docker compose up -d mysql
 ```
 
-This will create a MySQL database with the following credentials:
-- Database: `junctionx_db`
-- User: `user`
-- Password: `password`
-- Port: `3306`
+The committed examples contain development-only values. Change them for any shared or deployed environment; the application no longer falls back to a hardcoded database password.
 
 
 ## Running the Application
