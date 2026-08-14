@@ -1,10 +1,23 @@
-# junctionx_clappers
+# PERUN — JunctionX Delft 2025 Speech-AI Prototype
 
-A full-stack application with FastAPI backend, React frontend, and LLM-powered extremist content detection.
+Built by a five-person team in roughly 24 hours for JunctionX Delft 2025, where the team won the challenge.
+
+PERUN is a local speech-analysis prototype: Whisper transcribes uploaded audio, a locally served Qwen model produces structured findings, and a React interface links each finding back to its timestamp in an interactive transcript. This is a team project; the repository and README do not attribute the complete system to any one contributor.
+
+## Processing flow
+
+`Audio upload → Whisper transcription → Qwen analysis → structured spans → timestamp-linked review UI`
 
 ## Quick Start
 
 ### Local Development (Recommended)
+
+Create local configuration files first. The committed examples contain development-only values:
+
+```bash
+cp .env.example .env
+cp backend/.env.example backend/.env
+```
 
 **Start all services:**
 ```bash
@@ -158,7 +171,7 @@ Once services are running, visit:
 
 ## Gen AI Usage
 
-To make the application in the short time span we relied heavily on various AI tools, such as LLM webchats, Github Copilot and Claude Code.
+During the 24-hour hackathon, the team used LLM chat tools, GitHub Copilot, and Claude Code as development accelerators. The project documentation keeps the implementation and team context explicit rather than presenting tool-assisted work as individual ownership.
 
 ## License
 

@@ -6,10 +6,10 @@ services:
     container_name: junctionx_mysql
     restart: always
     environment:
-      MYSQL_ROOT_PASSWORD: rootpassword
-      MYSQL_DATABASE: junctionx_db
-      MYSQL_USER: user
-      MYSQL_PASSWORD: password
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?copy .env.example to .env}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:?copy .env.example to .env}
+      MYSQL_USER: ${MYSQL_USER:?copy .env.example to .env}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?copy .env.example to .env}
     ports:
       - "3306:3306"
     volumes:
@@ -30,7 +30,7 @@ services:
     depends_on:
       - mysql
     environment:
-      DATABASE_URL: mysql+pymysql://user:password@mysql:3306/junctionx_db
+      DATABASE_URL: mysql+pymysql://${MYSQL_USER:?copy .env.example to .env}:${MYSQL_PASSWORD:?copy .env.example to .env}@mysql:3306/${MYSQL_DATABASE:?copy .env.example to .env}
     networks:
       - junctionx_network
 
